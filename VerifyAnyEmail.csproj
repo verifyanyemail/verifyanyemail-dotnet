@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+
+    <!-- NuGet package metadata -->
+    <PackageId>VerifyAnyEmail</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>VerifyAnyEmail</Authors>
+    <Company>VerifyAnyEmail</Company>
+    <Product>VerifyAnyEmail .NET SDK</Product>
+    <Description>Official .NET SDK for the VerifyAnyEmail API — real-time and bulk email verification, catch-all/disposable/role detection, and signed batch webhooks.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://verifyany.email</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/verifyanyemail/verifyanyemail-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>email;email-verification;email-validation;verifyanyemail;deliverability;smtp;mx;catch-all;disposable</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Copyright>Copyright © 2026 VerifyAnyEmail</Copyright>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Keep the example app out of the library build. -->
+    <Compile Remove="examples/**/*.cs" />
+    <None Remove="examples/**/*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="LICENSE" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <!-- System.Text.Json is in-box for net8.0; add the package only for netstandard2.0. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+  </ItemGroup>
+
+</Project>
